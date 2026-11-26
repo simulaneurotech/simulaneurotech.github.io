@@ -96,6 +96,11 @@ cd centre
 "$python" build_centre_page.py
 cd ..
 
+echo "== Conferences (conferences/)"
+cd conferences
+"$python" build.py
+cd ..
+
 # Pages whose only change is the date they were generated are put back, so
 # that a refresh without new data changes nothing
 if git rev-parse --git-dir >/dev/null 2>&1; then

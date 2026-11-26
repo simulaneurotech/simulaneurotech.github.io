@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conferences 2027</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+/* Layout: one reading column, as on the centre's other pages: the next deadlines, then the calendar by month with filters, then events without dates and a look ahead. */
+:root {
+  --bg: #f6f7f9; --surface: #ffffff; --ink: #141820; --ink-2: #4a5260; --muted: #6b7380;
+  --line: #dfe3e9; --soft: #eef2f6; --accent: #00838a;
+  --t-model: #00838a; --t-neuro: #6b4fbf; --t-data: #2a5bd7; --t-innov: #b0517d;
+  --simula: #f15d23; --simula-ink: #b93f0e;
+  --font-display: "Spectral", Georgia, "Times New Roman", serif;
+  --font-body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1215; --surface: #171b20; --ink: #eef1f4; --ink-2: #c2c8d0; --muted: #949dab;
+    --line: #2a3038; --soft: #1e2329; --accent: #2ec4ca;
+    --t-model: #2ec4ca; --t-neuro: #a990f0; --t-data: #7b9cf0; --t-innov: #e07fae;
+    --simula-ink: #fa7646;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1215; --surface: #171b20; --ink: #eef1f4; --ink-2: #c2c8d0; --muted: #949dab;
+  --line: #2a3038; --soft: #1e2329; --accent: #2ec4ca;
+  --t-model: #2ec4ca; --t-neuro: #a990f0; --t-data: #7b9cf0; --t-innov: #e07fae;
+  --simula-ink: #fa7646;
+  color-scheme: dark;
+}
+.r-Nordic { --rc: #2e6b3f; } .r-Europe { --rc: #138a9e; } .r-NA { --rc: #1f3a7a; } .r-Other { --rc: #8a4fbf; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .r-Nordic { --rc: #7fc08f; } :root:not([data-theme="light"]) .r-Europe { --rc: #5cc8d8; }
+  :root:not([data-theme="light"]) .r-NA { --rc: #8fa8e8; } :root:not([data-theme="light"]) .r-Other { --rc: #c099f0; }
+}
+:root[data-theme="dark"] .r-Nordic { --rc: #7fc08f; } :root[data-theme="dark"] .r-Europe { --rc: #5cc8d8; }
+:root[data-theme="dark"] .r-NA { --rc: #8fa8e8; } :root[data-theme="dark"] .r-Other { --rc: #c099f0; }
+html { border-top: 4px solid var(--simula); }
+body { background: var(--bg); color: var(--ink); font: 15.5px/1.6 var(--font-body); }
+.page {
+  max-width: 900px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 72px;
+  display: grid; gap: 44px; grid-template-columns: minmax(0, 1fr);
+}
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+h1 { font-size: 2.2rem; line-height: 1.15; }
+h2 { font-size: 1.5rem; line-height: 1.25; }
+h3 { font-size: 1.1rem; line-height: 1.3; }
+p, ul, ol { margin: 0; }
+p { max-width: 72ch; }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentColor 30%, transparent); text-underline-offset: 3px; }
+a:hover { color: var(--accent); text-decoration-color: currentColor; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+header { display: grid; gap: 12px; }
+.eyebrow { font: 500 0.74rem/1.3 var(--font-data); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.eyebrow a { text-decoration: none; }
+.lede { color: var(--ink-2); font-size: 1.05rem; }
+section { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+.section-head { display: grid; gap: 4px; border-top: 2px solid var(--ink); padding-top: 12px; }
+.meta { color: var(--muted); font-size: 0.84rem; }
+.mono { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+
+/* Next deadlines */
+.dl-list { list-style: none; padding: 0; display: grid; gap: 0; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--simula); border-radius: 10px; }
+.dl-list li { display: grid; grid-template-columns: 5.2rem 5.6rem minmax(0, 1fr); gap: 4px 14px; padding: 9px 16px; border-bottom: 1px solid var(--line); align-items: baseline; }
+.dl-list li:last-child { border-bottom: 0; }
+.dl-date { font: 500 0.86rem var(--font-data); font-variant-numeric: tabular-nums; }
+.dl-left { font: 0.78rem var(--font-data); color: var(--muted); }
+.dl-left.soon { color: var(--simula-ink); font-weight: 500; }
+.dl-what { font-size: 0.9rem; min-width: 0; }
+.dl-what span { color: var(--ink-2); }
+@media (max-width: 560px) { .dl-list li { grid-template-columns: 5.2rem minmax(0, 1fr); } .dl-left { grid-column: 1; } .dl-what { grid-column: 2; grid-row: 1 / span 2; } }
+
+/* Filters */
+.filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.filters button { font: 500 0.8rem var(--font-body); color: var(--ink-2); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.filters button[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); }
+.filters .sep { width: 1px; height: 18px; background: var(--line); margin: 0 4px; }
+.sw { width: 9px; height: 9px; border-radius: 2px; display: inline-block; background: var(--tc, var(--rc)); flex: none; }
+.th-model { --tc: var(--t-model); } .th-neuro { --tc: var(--t-neuro); } .th-data { --tc: var(--t-data); } .th-innov { --tc: var(--t-innov); }
+.count { font-size: 0.82rem; color: var(--muted); }
+
+/* Calendar */
+.month { display: grid; gap: 0; }
+.month h3 { font-size: 1.05rem; padding: 14px 0 6px; border-bottom: 1px solid var(--line); }
+.ev { display: grid; grid-template-columns: 8.6rem minmax(0, 1fr); gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 16px; }
+.ev:target { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.ev-date { font: 500 0.88rem/1.5 var(--font-data); font-variant-numeric: tabular-nums; }
+.ev-main { display: grid; gap: 3px; min-width: 0; }
+.ev-name { font-weight: 600; }
+.ev-short { font-weight: 400; color: var(--muted); margin-left: 6px; font-size: 0.9rem; }
+.ev-line { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 0.86rem; align-items: center; }
+.place { color: var(--rc); font-weight: 500; }
+.theme { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); }
+.why { font-size: 0.9rem; color: var(--ink-2); }
+.dls { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 0.84rem; }
+.dl { font-variant-numeric: tabular-nums; }
+.dl b { font-weight: 600; }
+.dl.closed { color: var(--muted); text-decoration: line-through; text-decoration-color: color-mix(in srgb, currentColor 50%, transparent); }
+.note { font-size: 0.82rem; color: var(--muted); }
+.flag { font-size: 0.78rem; color: var(--muted); font-style: italic; }
+.empty { color: var(--muted); padding: 12px 0; }
+@media (max-width: 560px) { .ev { grid-template-columns: minmax(0, 1fr); } }
+
+/* Lists without dates and 2028 */
+.plain { display: grid; gap: 0; }
+.plain .row { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 2px 16px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 0.92rem; }
+.plain .row .w { font: 0.84rem var(--font-data); color: var(--ink-2); }
+@media (max-width: 560px) { .plain .row { grid-template-columns: minmax(0, 1fr); } }
+footer { font-size: 0.84rem; color: var(--muted); display: grid; gap: 8px; border-top: 1px solid var(--line); padding-top: 18px; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="eyebrow"><a href="https://simulaneurotech.github.io/">Centre for Digital Neurotechnology</a> · Simula Research Laboratory · SimulaMet</div>
+    <h1>Conferences 2027</h1>
+    <p class="lede">Conferences, workshops and partnering meetings from December 2026 to the end of 2027 in the centre's fields: modelling and computing, neuroscience and neurotechnology, data, AI and imaging, and innovation.</p>
+  </header>
+
+  <section id="deadlines" aria-labelledby="dl-h">
+    <div class="section-head"><h2 id="dl-h">Next deadlines</h2></div>
+    <ol class="dl-list" id="dl-list"></ol>
+  </section>
+
+  <section id="calendar" aria-labelledby="cal-h">
+    <div class="section-head"><h2 id="cal-h">Calendar</h2></div>
+    <div class="filters" role="group" aria-label="Filter the calendar">
+      <button type="button" id="f-all" data-theme="all" aria-pressed="true">All</button>
+      <button type="button" id="f-model" data-theme="model" aria-pressed="false"><i class="sw th-model"></i>Modelling and computing</button>
+      <button type="button" id="f-neuro" data-theme="neuro" aria-pressed="false"><i class="sw th-neuro"></i>Neuroscience and neurotechnology</button>
+      <button type="button" id="f-data" data-theme="data" aria-pressed="false"><i class="sw th-data"></i>Data, AI and imaging</button>
+      <button type="button" id="f-innov" data-theme="innov" aria-pressed="false"><i class="sw th-innov"></i>Innovation and industry</button>
+      <span class="sep" aria-hidden="true"></span>
+      <button type="button" id="f-nordic" class="r-Nordic" aria-pressed="false"><i class="sw"></i>Nordic only</button>
+      <span class="count" id="count"></span>
+    </div>
+    <div id="months"></div>
+  </section>
+
+  <section aria-labelledby="tba-h">
+    <div class="section-head"><h2 id="tba-h">Dates not yet announced</h2></div>
+    <div class="plain" id="tba"></div>
+  </section>
+
+  <section aria-labelledby="ahead-h">
+    <div class="section-head"><h2 id="ahead-h">Looking ahead to 2028</h2></div>
+    <div class="plain" id="ahead"></div>
+  </section>
+
+  <footer>
+    <p>Found by searching the events' own websites, checked 26 November 2026; places are coloured by region (Nordic, rest of Europe, North America, elsewhere). Events marked "from a secondary source" were not confirmed on their own site. Dates and deadlines change, so check the event's site before submitting.</p>
+  </footer>
+</div>
+
+<script>
+const DATA = [{"name": "HealthTech Investor Summit", "short": "", "start": "2026-11-30", "end": "2026-12-02", "place": "Bruges, Belgium", "region": "Europe", "theme": "innov", "url": "https://healthtechinvestorsummit.com/", "why": "Medtech and digital-health investors; listed by the European Innovation Council", "deadlines": [], "note": "Pitch selection closed", "src": "", "when": ""}, {"name": "Conference on Neural Information Processing Systems", "short": "NeurIPS 2026", "start": "2026-12-06", "end": "2026-12-12", "place": "Sydney, Australia; also Atlanta and Paris", "region": "Other", "theme": "data", "url": "https://neurips.cc/Conferences/2026/Dates", "why": "Machine learning, scientific machine learning and brain-inspired AI", "deadlines": [], "note": "Submissions closed", "src": "", "when": ""}, {"name": "Opening of the national hub for brain research", "short": "", "start": "2026-12-11", "end": "2026-12-11", "place": "Lysaker, Oslo, and online", "region": "Nordic", "theme": "neuro", "url": "https://www.forskningsradet.no/arrangementer/2026/apning-nasjonal-hub-hjerneforskning/", "why": "Launch of Norway's national collaboration on brain research and innovation (Research Council and Hjernerådet)", "deadlines": [["2026-12-09", "Registration"]], "note": "", "src": "", "when": ""}, {"name": "Golgi School: Brain digital twins, a roadmap to clinical adoption", "short": "", "start": "2026-12-13", "end": "2026-12-18", "place": "Erice, Italy", "region": "Europe", "theme": "model", "url": "https://erice-golgi.org/", "why": "Brain digital twins and their clinical use", "deadlines": [["2026-12-04", "Abstracts"]], "note": "", "src": "", "when": ""}, {"name": "Northern Lights Deep Learning Conference", "short": "NLDL 2027", "start": "2027-01-11", "end": "2027-01-15", "place": "Tromsø, Norway", "region": "Nordic", "theme": "data", "url": "https://www.nldl.org/", "why": "The Nordic deep learning conference, supported by NORA", "deadlines": [], "note": "Submissions closed", "src": "", "when": ""}, {"name": "North American Neuromodulation Society annual meeting", "short": "NANS 2027", "start": "2027-01-21", "end": "2027-01-24", "place": "Las Vegas, USA", "region": "NA", "theme": "neuro", "url": "https://www.nans.org/abstracts/", "why": "Clinical neuromodulation and the neuromodulation industry", "deadlines": [], "note": "Abstracts closed", "src": "", "when": ""}, {"name": "Norway Life Science", "short": "", "start": "2027-02-09", "end": "2027-02-10", "place": "Oslo, Norway", "region": "Nordic", "theme": "innov", "url": "https://www.uio.no/english/research/strategic-research-areas/life-science/norway-life-science-conference/", "why": "Norway's main life-science and health innovation meeting, with Norway Health Tech", "deadlines": [], "note": "Free; registration opens in December", "src": "", "when": ""}, {"name": "SPIE Medical Imaging", "short": "", "start": "2027-02-14", "end": "2027-02-18", "place": "Vancouver, Canada", "region": "NA", "theme": "data", "url": "https://spie.org/MI", "why": "Medical image analysis and image-based modelling", "deadlines": [], "note": "Abstracts closed", "src": "", "when": ""}, {"name": "Biophysical Society Annual Meeting", "short": "BPS 2027", "start": "2027-02-20", "end": "2027-02-24", "place": "Philadelphia, USA", "region": "NA", "theme": "model", "url": "https://www.biophysics.org/2027meeting", "why": "Neuronal electrophysiology, ion channels and drug effects", "deadlines": [["2027-01-05", "Late abstracts (posters)"]], "note": "", "src": "", "when": ""}, {"name": "International Brain Stimulation Conference", "short": "", "start": "2027-02-21", "end": "2027-02-24", "place": "Lyon, France", "region": "Europe", "theme": "neuro", "url": "https://www.elsevier.com/events/conferences/all/international-brain-stimulation-conference", "why": "Brain stimulation, including model-guided targeting", "deadlines": [["2026-12-04", "Early registration"]], "note": "Posters and symposia closed", "src": "", "when": ""}, {"name": "SIAM Conference on Computational Science and Engineering", "short": "CSE27", "start": "2027-02-22", "end": "2027-02-26", "place": "Pittsburgh, USA", "region": "NA", "theme": "model", "url": "https://www.siam.org/conferences-events/siam-conferences/cse27/", "why": "Finite elements, uncertainty quantification, scientific machine learning and biomedical computing", "deadlines": [["2027-01-29", "Early registration"]], "note": "Abstracts closed", "src": "", "when": ""}, {"name": "European Neuroscience Innovation Forum", "short": "ENIF", "start": "2027-03-02", "end": "2027-03-02", "place": "Zurich, Switzerland", "region": "Europe", "theme": "innov", "url": "https://sachsforum.com/events/2nd-enif", "why": "Investors, licensing and partnering in neuroscience and neurotechnology", "deadlines": [], "note": "", "src": "", "when": ""}, {"name": "Computational and Systems Neuroscience", "short": "Cosyne 2027", "start": "2027-03-11", "end": "2027-03-16", "place": "Montréal, Canada", "region": "NA", "theme": "neuro", "url": "https://www.cosyne.org", "why": "Computational and systems neuroscience", "deadlines": [], "note": "Abstracts closed", "src": "", "when": ""}, {"name": "International Conference on Alzheimer's and Parkinson's Diseases", "short": "AD/PD 2027", "start": "2027-03-16", "end": "2027-03-20", "place": "Barcelona, Spain, and online", "region": "Europe", "theme": "neuro", "url": "https://adpd.kenes.com/", "why": "Mechanisms of dementia, including brain clearance", "deadlines": [["2026-12-09", "Early registration"]], "note": "Abstracts closed", "src": "", "when": ""}, {"name": "Göttingen Meeting of the German Neuroscience Society", "short": "NWG 2027", "start": "2027-03-17", "end": "2027-03-19", "place": "Göttingen, Germany", "region": "Europe", "theme": "neuro", "url": "https://www.nwg-info.de/en/node/16086", "why": "A large biennial European neuroscience meeting", "deadlines": [], "note": "The German page gives 17–20 March", "src": "", "when": ""}, {"name": "BIO-Europe Spring, with LSX Investival Europe", "short": "", "start": "2027-04-05", "end": "2027-04-08", "place": "Lyon, France", "region": "Europe", "theme": "innov", "url": "https://informaconnect.com/bioeurope-spring/", "why": "Partnering and fundraising for life-science spin-outs", "deadlines": [], "note": "", "src": "", "when": ""}, {"name": "Computer Methods in Biomechanics and Biomedical Engineering", "short": "CMBBE 2027", "start": "2027-04-06", "end": "2027-04-09", "place": "Ghent, Belgium", "region": "Europe", "theme": "model", "url": "https://www.cmbbe-symposium.com/2027/", "why": "Computational biomechanics, cardiovascular and brain modelling, digital twins", "deadlines": [["2026-11-30", "Abstracts"]], "note": "", "src": "", "when": ""}, {"name": "Neuro-Inspired Computational Elements", "short": "NICE 2027", "start": "2027-04-06", "end": "2027-04-09", "place": "Brighton, UK", "region": "Europe", "theme": "data", "url": "https://niceworkshop.org/nice-2027/", "why": "Brain-inspired AI and neuromorphic computing", "deadlines": [["2026-12-01", "Papers"], ["2027-02-01", "Late-breaking abstracts"]], "note": "", "src": "", "when": ""}, {"name": "Bioelectronic Medicine Forum", "short": "", "start": "2027-04-13", "end": "2027-04-13", "place": "New York, USA", "region": "NA", "theme": "innov", "url": "https://neurotechreports.com/events", "why": "Bioelectronics and neuromodulation industry and investors", "deadlines": [], "note": "", "src": "", "when": ""}, {"name": "Nordic Conference of Clinical Neurophysiology", "short": "NCCN 2027", "start": "2027-04-14", "end": "2027-04-16", "place": "Uppsala, Sweden", "region": "Nordic", "theme": "neuro", "url": "https://www.uu.se/en/department/medical-sciences/events", "why": "Nordic EEG and clinical neurophysiology; neural data", "deadlines": [], "note": "", "src": "", "when": ""}, {"name": "European Symposium on Artificial Neural Networks", "short": "ESANN 2027", "start": "2027-04-21", "end": "2027-04-23", "place": "Bruges, Belgium, and online", "region": "Europe", "theme": "data", "url": "https://www.esann.org/", "why": "Neural networks and machine learning", "deadlines": [], "note": "Papers closed", "src": "", "when": ""}, {"name": "BNA International Festival of Neuroscience", "short": "BNA2027", "start": "2027-04-25", "end": "2027-04-28", "place": "Belfast, UK", "region": "Europe", "theme": "neuro", "url": "https://www.bna.org.uk/events/bna2027-international-festival-of-neuroscience.html", "why": "Broad European neuroscience", "deadlines": [["2026-11-30", "Early registration"], ["2027-01-31", "Posters and bursaries"]], "note": "", "src": "", "when": ""}, {"name": "International Conference on Learning Representations", "short": "ICLR 2027", "start": "2027-04-26", "end": "2027-04-30", "place": "North America, west coast (city not yet announced)", "region": "NA", "theme": "data", "url": "https://iclr.cc/Conferences/2027", "why": "Machine learning", "deadlines": [], "note": "Papers closed", "src": "", "when": ""}, {"name": "ISMRM & ISMRT Annual Meeting", "short": "ISMRM 2027", "start": "2027-05-08", "end": "2027-05-13", "place": "Vancouver, Canada", "region": "NA", "theme": "data", "url": "https://www.ismrm.org/27m/", "why": "MRI of brain fluids and clearance, and MRI-based patient-specific models", "deadlines": [], "note": "Abstracts closed", "src": "", "when": ""}, {"name": "Brain & Brain PET (cerebral blood flow, metabolism and function)", "short": "ISCBFM 2027", "start": "2027-05-09", "end": "2027-05-12", "place": "Suzhou, China", "region": "Other", "theme": "neuro", "url": "https://iscbfm.memberclicks.net/brain-2027", "why": "Cerebral blood flow, cerebrovascular physiology and brain clearance", "deadlines": [["2026-12-18", "Abstracts"]], "note": "", "src": "", "when": ""}, {"name": "MedTech Forum", "short": "", "start": "2027-05-10", "end": "2027-05-11", "place": "Rome, Italy", "region": "Europe", "theme": "innov", "url": "https://www.themedtechforum.eu/", "why": "European medtech industry and policy", "deadlines": [], "note": "", "src": "", "when": ""}, {"name": "LSX Nordic Congress", "short": "", "start": "2027-05-13", "end": "2027-05-14", "place": "Copenhagen, Denmark", "region": "Nordic", "theme": "innov", "url": "https://informaconnect.com/lsx-nordic-congress/", "why": "Nordic life-science investors and partnering", "deadlines": [], "note": "Some pages give 18–19 May", "src": "", "when": ""}, {"name": "IEEE International Conference on Acoustics, Speech and Signal Processing", "short": "ICASSP 2027", "start": "2027-05-16", "end": "2027-05-21", "place": "Toronto, Canada", "region": "NA", "theme": "data", "url": "https://2027.ieeeicassp.org/", "why": "Signal processing, including graph signal processing and tensors", "deadlines": [], "note": "Papers closed", "src": "", "when": ""}, {"name": "Verification, Validation and Uncertainty Quantification Symposium", "short": "ASME VVUQ 2027", "start": "2027-05-17", "end": "2027-05-20", "place": "Nashville, USA", "region": "NA", "theme": "model", "url": "https://event.asme.org/VandV", "why": "Credibility of in-silico models, with tracks on medical devices and digital twins", "deadlines": [["2027-01-11", "Full papers"]], "note": "Abstracts closed", "src": "", "when": ""}, {"name": "NetSci", "short": "NetSci 2027", "start": "2027-05-17", "end": "2027-05-21", "place": "Dresden, Germany", "region": "Europe", "theme": "data", "url": "https://netsci2027.github.io/", "why": "Network science", "deadlines": [["2026-12-01", "Abstracts"]], "note": "", "src": "", "when": ""}, {"name": "European Stroke Organisation Conference", "short": "ESOC 2027", "start": "2027-05-19", "end": "2027-05-21", "place": "Vienna, Austria", "region": "Europe", "theme": "neuro", "url": "https://eso-stroke.org/esoc2027/", "why": "Stroke and cerebrovascular research", "deadlines": [["2027-01-19", "Abstracts"], ["2027-02-25", "Late-breaking abstracts"]], "note": "", "src": "", "when": ""}, {"name": "Neural Interfaces", "short": "NI 2027", "start": "2027-05-20", "end": "2027-05-22", "place": "Arlington, USA", "region": "NA", "theme": "neuro", "url": "https://www.nans.org/neural-interfaces/", "why": "Neural interfaces, brain–computer interfaces and neuromodulation", "deadlines": [["2027-02-17", "Abstracts"]], "note": "", "src": "", "when": ""}, {"name": "SIAM Conference on Applied Linear Algebra", "short": "LA27", "start": "2027-05-24", "end": "2027-05-28", "place": "Long Beach, USA", "region": "NA", "theme": "data", "url": "https://www.siam.org/conferences-events/siam-conferences/la27/", "why": "Tensor decompositions and low-rank methods", "deadlines": [], "note": "", "src": "", "when": ""}, {"name": "IEEE International Symposium on Biomedical Imaging", "short": "ISBI 2027", "start": "2027-05-25", "end": "2027-05-28", "place": "Lausanne, Switzerland", "region": "Europe", "theme": "data", "url": "https://biomedicalimaging.org/2027/", "why": "Biomedical imaging", "deadlines": [["2027-02-01", "One-page abstracts"]], "note": "Papers closed", "src": "", "when": ""}, {"name": "European chapters of the International Neuromodulation Society", "short": "e-INS 2027", "start": "2027-05-26", "end": "2027-05-29", "place": "Brussels, Belgium", "region": "Europe", "theme": "neuro", "url": "https://e-ins.org/", "why": "European clinical neuromodulation and industry", "deadlines": [], "note": "Abstracts closed", "src": "", "when": ""}, {"name": "FENS Regional Meeting", "short": "FRM 2027", "start": "2027-05-26", "end": "2027-05-29", "place": "Istanbul, Türkiye", "region": "Europe", "theme": "neuro", "url": "https://frm2027.org/", "why": "The European neuroscience federation's meeting in odd years", "deadlines": [["2027-01-21", "Abstracts"], ["2027-02-07", "Travel grants"]], "note": "", "src": "", "when": ""}, {"name": "ConnectToBrain Conference", "short": "", "start": "2027-06-06", "end": "2027-06-08", "place": "Espoo, Finland", "region": "Nordic", "theme": "neuro", "url": "https://www.aalto.fi/en/events/connecttobrain-conference-2027", "why": "Closed-loop EEG and brain stimulation; model-guided stimulation in the Nordics", "deadlines": [["2027-01-31", "Abstracts"]], "note": "", "src": "", "when": ""}, {"name": "DANDRITE Symposium: The Connected Brain", "short": "", "start": "2027-06-07", "end": "2027-06-09", "place": "Aarhus, Denmark", "region": "Nordic", "theme": "neuro", "url": "https://dandrite.au.dk/news/events/dandrite-symposium-2027", "why": "Nordic neuroscience symposium", "deadlines": [], "note": "", "src": "", "when": ""}, {"name": "International BCI Meeting", "short": "BCI 2027", "start": "2027-06-07", "end": "2027-06-10", "place": "Šibenik, Croatia", "region": "Europe", "theme": "neuro", "url": "https://bcisociety.org/bci-meeting/", "why": "Brain–computer and neural interfaces", "deadlines": [["2027-01-15", "Abstracts"]], "note": "", "src": "", "when": ""}, {"name": "Scandinavian Conference on Image Analysis", "short": "SCIA 2027", "start": "2027-06-07", "end": "2027-06-11", "place": "Gjøvik, Norway", "region": "Nordic", "theme": "data", "url": "https://scia2027.org/", "why": "Nordic image analysis", "deadlines": [["2027-01-26", "Papers"], ["2027-02-28", "Abstracts"]], "note": "", "src": "", "when": ""}, {"name": "European Academy of Neurology Congress", "short": "EAN 2027", "start": "2027-06-12", "end": "2027-06-15", "place": "Gothenburg, Sweden", "region": "Nordic", "theme": "neuro", "url": "https://www.ean.org/congress2027", "why": "Clinical neurology: dementia, stroke and hydrocephalus", "deadlines": [["2027-01-14", "Abstracts"]], "note": "", "src": "", "when": ""}, {"name": "Uncertainty Quantification in Computational Science and Engineering", "short": "UNCECOMP 2027", "start": "2027-06-13", "end": "2027-06-16", "place": "Crete, Greece", "region": "Europe", "theme": "model", "url": "https://2027.uncecomp.org/", "why": "Uncertainty quantification for computational models", "deadlines": [["2026-11-30", "Abstracts"]], "note": "", "src": "", "when": ""}, {"name": "Scandinavian Symposium on Chemometrics", "short": "SSC 2027", "start": "2027-06-13", "end": "2027-06-16", "place": "Lappeenranta, Finland", "region": "Nordic", "theme": "data", "url": "https://www.lut.fi/en/ssc2027", "why": "Chemometrics and multiway data fusion", "deadlines": [["2027-03-03", "Abstracts"]], "note": "", "src": "", "when": ""}, {"name": "Virtual Imaging Trials in Medicine", "short": "VITM 2027", "start": "2027-06-13", "end": "2027-06-16", "place": "Ystad, Sweden", "region": "Nordic", "theme": "model", "url": "https://vitm2027prelim.pages.dev/", "why": "In-silico trials and virtual patients", "deadlines": [], "note": "", "src": "secondary", "when": ""}, {"name": "International Conference on Cerebral Vascular Biology", "short": "CVB 2027", "start": "2027-06-20", "end": "2027-06-23", "place": "London, UK", "region": "Europe", "theme": "neuro", "url": "https://www.ibbsoc.org/events-calendar/june-20-23-2027-16th-international-conference-on-cerebral-vascular-biology-london-uk", "why": "Brain barriers, the neurovascular unit and clearance", "deadlines": [], "note": "", "src": "secondary", "when": ""}, {"name": "Metabolomics Society Conference", "short": "Metabolomics 2027", "start": "2027-06-20", "end": "2027-06-24", "place": "Daegu, South Korea", "region": "Other", "theme": "data", "url": "https://metabolomicssociety.org/event/metabolomics-2027/", "why": "Analysis and fusion of metabolomics data", "deadlines": [], "note": "", "src": "", "when": ""}, {"name": "European Neurotech Leaders Forum", "short": "", "start": "2027-06-21", "end": "2027-06-22", "place": "Leuven, Belgium", "region": "Europe", "theme": "innov", "url": "https://neurotechreports.com/leadersforum/", "why": "European neurotech companies and investors", "deadlines": [], "note": "", "src": "", "when": ""}, {"name": "HLTH Europe", "short": "", "start": "2027-06-21", "end": "2027-06-24", "place": "Amsterdam, Netherlands", "region": "Europe", "theme": "innov", "url": "https://hlth.com/events/europe/", "why": "Health-technology innovation and investors", "deadlines": [], "note": "", "src": "", "when": ""}, {"name": "Organization for Human Brain Mapping", "short": "OHBM 2027", "start": "2027-06-26", "end": "2027-06-30", "place": "Toronto, Canada", "region": "NA", "theme": "neuro", "url": "https://humanbrainmapping.org/ohbm-2027/", "why": "Neuroimaging and neural data", "deadlines": [["2026-12-14", "Abstracts"]], "note": "", "src": "", "when": ""}, {"name": "Coupled Problems in Science and Engineering", "short": "COUPLED 2027", "start": "2027-06-27", "end": "2027-06-30", "place": "Palma de Mallorca, Spain", "region": "Europe", "theme": "model", "url": "https://coupled2027.cimne.com/", "why": "Multiphysics, fluid–structure interaction and poroelasticity", "deadlines": [["2026-12-07", "Abstracts"]], "note": "", "src": "", "when": ""}, {"name": "Summer Biomechanics, Bioengineering and Biotransport Conference", "short": "SB3C 2027", "start": "2027-06-27", "end": "2027-06-30", "place": "Fort Lauderdale, USA", "region": "NA", "theme": "model", "url": "https://event.asme.org/SBC", "why": "Cardiovascular and cerebrovascular mechanics and biotransport", "deadlines": [["2027-01-22", "Abstracts"]], "note": "", "src": "", "when": ""}, {"name": "Society for Mathematical Biology Annual Meeting", "short": "SMB 2027", "start": "2027-06-27", "end": "2027-07-02", "place": "San Diego, USA", "region": "NA", "theme": "model", "url": "https://smb.org/2027annualconf", "why": "Mathematical modelling of physiology and the brain", "deadlines": [], "note": "", "src": "", "when": ""}, {"name": "Information Processing in Medical Imaging", "short": "IPMI 2027", "start": "2027-06-27", "end": "2027-07-02", "place": "Orford, Canada", "region": "NA", "theme": "data", "url": "https://2027.ipmi-conf.org/", "why": "Mathematical medical image analysis", "deadlines": [["2026-12-07", "Abstracts"], ["2026-12-14", "Full papers"]], "note": "", "src": "", "when": ""}, {"name": "IEEE Statistical Signal Processing Workshop", "short": "SSP 2027", "start": "2027-06-28", "end": "2027-07-01", "place": "Annecy, France", "region": "Europe", "theme": "data", "url": "https://ssp27.ieeesps.org/", "why": "Statistical and graph signal processing", "deadlines": [["2026-12-07", "Special sessions"], ["2027-02-07", "Papers"]], "note": "", "src": "", "when": ""}, {"name": "FEniCS Conference", "short": "FEniCS 2027", "start": "2027-06-30", "end": "2027-07-02", "place": "Berlin, Germany", "region": "Europe", "theme": "model", "url": "https://fenicsproject.org/fenics-2027", "why": "The finite element software at the core of the centre's models", "deadlines": [], "note": "Abstract deadline early 2027", "src": "", "when": ""}, {"name": "Physiology in Focus, with the Scandinavian Physiological Society", "short": "", "start": "2027-07-01", "end": "2027-07-04", "place": "Stockholm, Sweden", "region": "Nordic", "theme": "model", "url": "https://www.physoc.org/", "why": "Physiology, with Nordic physiologists", "deadlines": [], "note": "", "src": "secondary", "when": ""}, {"name": "Congress of the European Society of Biomechanics", "short": "ESB 2027", "start": "2027-07-04", "end": "2027-07-07", "place": "Berlin, Germany", "region": "Europe", "theme": "model", "url": "https://esbiomech2027.org/", "why": "Brain and cardiovascular biomechanics; ESB has a working group on brain fluid transport", "deadlines": [["2026-11-30", "Perspective talks"], ["2027-01-31", "Abstracts"]], "note": "", "src": "", "when": ""}, {"name": "Artificial Intelligence in Medicine", "short": "AIME 2027", "start": "2027-07-05", "end": "2027-07-08", "place": "Amsterdam, Netherlands", "region": "Europe", "theme": "data", "url": "https://aime27.aimedicine.info/", "why": "AI for clinical and health data", "deadlines": [], "note": "Papers due about 31 January", "src": "", "when": ""}, {"name": "Computational Neuroscience Meeting", "short": "CNS*2027", "start": "2027-07-10", "end": "2027-07-14", "place": "Gran Canaria, Spain", "region": "Europe", "theme": "neuro", "url": "https://www.cnsorg.org/cns-2027", "why": "The main computational neuroscience meeting", "deadlines": [], "note": "", "src": "", "when": ""}, {"name": "IEEE Engineering in Medicine and Biology Conference", "short": "EMBC 2027", "start": "2027-07-11", "end": "2027-07-15", "place": "Singapore", "region": "Other", "theme": "neuro", "url": "https://embc.embs.org/2027/", "why": "Biomedical and neural engineering, physiological modelling", "deadlines": [["2027-01-24", "Full papers and minisymposia"], ["2027-04-23", "One-page posters"]], "note": "", "src": "", "when": ""}, {"name": "International Congress on Industrial and Applied Mathematics", "short": "ICIAM 2027", "start": "2027-07-12", "end": "2027-07-16", "place": "The Hague, Netherlands", "region": "Europe", "theme": "model", "url": "https://iciam2027.org/", "why": "Applied mathematics, numerical methods and biomedical minisymposia", "deadlines": [["2026-12-07", "Minisymposia and abstracts"]], "note": "", "src": "", "when": ""}, {"name": "Medical Imaging with Deep Learning", "short": "MIDL 2027", "start": "2027-07-14", "end": "2027-07-16", "place": "Porto, Portugal", "region": "Europe", "theme": "data", "url": "https://2027.midl.io/", "why": "Deep learning for medical imaging", "deadlines": [["2026-12-11", "Full papers"]], "note": "", "src": "", "when": ""}, {"name": "Alzheimer's Association International Conference", "short": "AAIC 2027", "start": "2027-07-18", "end": "2027-07-21", "place": "Chicago, USA, and online", "region": "NA", "theme": "neuro", "url": "https://aaic.alz.org/", "why": "Alzheimer's and dementia research", "deadlines": [["2027-01-11", "Abstracts"]], "note": "", "src": "", "when": ""}, {"name": "US National Congress on Computational Mechanics", "short": "USNCCM19", "start": "2027-07-25", "end": "2027-07-29", "place": "Pasadena, USA", "region": "NA", "theme": "model", "url": "https://usnccm19.usacm.org/", "why": "Computational mechanics, with a track on biological and medical systems", "deadlines": [["2027-01-15", "Abstracts"]], "note": "", "src": "", "when": ""}, {"name": "Cognitive Computational Neuroscience", "short": "CCN 2027", "start": "2027-07-26", "end": "2027-07-29", "place": "Edinburgh, UK", "region": "Europe", "theme": "neuro", "url": "https://www.ccneuro.org/", "why": "Brain-inspired AI and computational neuroscience", "deadlines": [["2027-02-04", "Full papers"], ["2027-04-01", "Extended abstracts"]], "note": "", "src": "", "when": ""}, {"name": "International Conference on Machine Learning", "short": "ICML 2027", "start": "2027-07-31", "end": "2027-08-06", "place": "Rio de Janeiro, Brazil", "region": "Other", "theme": "data", "url": "https://icml.cc/Conferences/2027/Dates", "why": "Machine learning", "deadlines": [["2027-01-14", "Abstracts"], ["2027-01-22", "Full papers"]], "note": "", "src": "", "when": ""}, {"name": "European Conference on Numerical Mathematics and Advanced Applications", "short": "ENUMATH 2027", "start": "2027-08-30", "end": "2027-09-03", "place": "Padova, Italy", "region": "Europe", "theme": "model", "url": "https://www.enumath2027.eu/", "why": "Numerical analysis, finite elements, multiscale and multiphysics", "deadlines": [["2027-01-31", "Minisymposia"], ["2027-04-02", "Abstracts"]], "note": "", "src": "", "when": ""}, {"name": "European Signal Processing Conference", "short": "EUSIPCO 2027", "start": "2027-08-30", "end": "2027-09-03", "place": "Darmstadt, Germany", "region": "Europe", "theme": "data", "url": "https://eusipco2027.de/", "why": "The main European signal processing conference", "deadlines": [["2026-12-01", "Special sessions"], ["2027-02-06", "Papers"]], "note": "", "src": "", "when": ""}, {"name": "European Conference on Machine Learning and Data Mining", "short": "ECML PKDD 2027", "start": "2027-08-30", "end": "2027-09-03", "place": "Eindhoven, Netherlands", "region": "Europe", "theme": "data", "url": "https://ecmlpkdd.org/2027/", "why": "European machine learning and data mining", "deadlines": [], "note": "", "src": "", "when": ""}, {"name": "International Conference on Computational Bioengineering", "short": "ICCB 2027", "start": "2027-09-01", "end": "2027-09-03", "place": "Lyon, France", "region": "Europe", "theme": "model", "url": "https://iccb2027.org/", "why": "Cardiovascular engineering, digital twins and multiscale biomechanics", "deadlines": [["2026-12-05", "Minisymposia"], ["2027-02-28", "Abstracts"]], "note": "", "src": "", "when": ""}, {"name": "IEEE/EMBS Conference on Neural Engineering", "short": "NER 2027", "start": "2027-09-07", "end": "2027-09-10", "place": "Milan, Italy", "region": "Europe", "theme": "neuro", "url": "https://neuro.embs.org/", "why": "Neural engineering and neural interfaces", "deadlines": [["2027-03-15", "Papers"], ["2027-06-02", "One-page abstracts"]], "note": "", "src": "", "when": ""}, {"name": "IEEE Machine Learning for Signal Processing", "short": "MLSP 2027", "start": "2027-09-13", "end": "2027-09-16", "place": "Uppsala, Sweden", "region": "Nordic", "theme": "data", "url": "https://2027.ieeemlsp.org/", "why": "Machine learning for signal processing, in the Nordics", "deadlines": [], "note": "", "src": "", "when": ""}, {"name": "Bernstein Conference", "short": "", "start": "2027-09-15", "end": "2027-09-18", "place": "Lausanne, Switzerland", "region": "Europe", "theme": "neuro", "url": "https://bernstein-network.de/bernstein-conference/past-future-bernstein-conferences/", "why": "Computational neuroscience", "deadlines": [], "note": "", "src": "", "when": ""}, {"name": "Medical Image Computing and Computer Assisted Intervention", "short": "MICCAI 2027", "start": "2027-09-27", "end": "2027-10-01", "place": "Auckland, New Zealand", "region": "Other", "theme": "data", "url": "https://conferences.miccai.org/2027/en/default.asp", "why": "Image-based patient-specific modelling; a workshop on computational biomechanics", "deadlines": [], "note": "Some pages give 26 September", "src": "", "when": ""}, {"name": "Nordic Life Science Days", "short": "NLSDays 2027", "start": "2027-09-29", "end": "2027-09-30", "place": "Copenhagen, Denmark", "region": "Nordic", "theme": "innov", "url": "https://www.nlsdays.com/", "why": "Nordic life-science partnering", "deadlines": [], "note": "", "src": "", "when": ""}, {"name": "ESMRMB Congress", "short": "ESMRMB 2027", "start": "2027-10-13", "end": "2027-10-16", "place": "Florence, Italy", "region": "Europe", "theme": "data", "url": "https://www.esmrmb.org/congress/upcoming-congress/", "why": "European MRI methods", "deadlines": [], "note": "", "src": "", "when": ""}, {"name": "European Congress of Clinical Neurophysiology", "short": "ECCN 2027", "start": "2027-10-19", "end": "2027-10-22", "place": "Málaga, Spain", "region": "Europe", "theme": "neuro", "url": "https://eccn.ifcn.info/", "why": "EEG, brain stimulation and neurophysiology", "deadlines": [["2027-04-01", "Abstracts (open from 1 February)"]], "note": "", "src": "", "when": ""}, {"name": "Society for Neuroscience annual meeting", "short": "SfN 2027", "start": "2027-10-23", "end": "2027-10-27", "place": "Chicago, USA", "region": "NA", "theme": "neuro", "url": "https://www.sfn.org/meetings/past-and-future-sfn-meetings", "why": "The largest neuroscience meeting", "deadlines": [], "note": "", "src": "", "when": ""}, {"name": "BIO-Europe", "short": "", "start": "2027-10-25", "end": "2027-10-27", "place": "Stockholm, Sweden", "region": "Nordic", "theme": "innov", "url": "https://informaconnect.com/bioeurope/", "why": "Large European biopharma and medtech partnering event", "deadlines": [], "note": "", "src": "", "when": ""}, {"name": "AI and Computational Methods in Applied Science", "short": "AICOMAS 2027", "start": "2027-11-09", "end": "2027-11-12", "place": "Athens, Greece", "region": "Europe", "theme": "model", "url": "https://aicomas2027.org/", "why": "Scientific machine learning and digital twins, with a biomedical track", "deadlines": [["2026-11-30", "Minisymposia"], ["2027-02-14", "Abstracts"]], "note": "", "src": "", "when": ""}, {"name": "International Conference on Biomedical Technology", "short": "ICBT 2027", "start": "2027-11-29", "end": "2027-12-01", "place": "Hannover, Germany", "region": "Europe", "theme": "model", "url": "https://icbt-hannover.com/", "why": "Organ-system modelling and patient-specific decision models", "deadlines": [], "note": "", "src": "", "when": ""}, {"name": "Hydrocephalus Society World Congress", "short": "Hydrocephalus 2027", "start": null, "end": null, "place": "Baltimore, USA", "region": "NA", "theme": "neuro", "url": "https://ishcsf.com/2027-baltimore-md-usa/", "why": "Hydrocephalus and CSF dynamics", "deadlines": [], "note": "", "src": "", "when": "2027"}, {"name": "NORA Annual Conference", "short": "", "start": null, "end": null, "place": "Norway", "region": "Nordic", "theme": "data", "url": "https://www.nora.ai/events/", "why": "Norwegian AI research", "deadlines": [], "note": "", "src": "", "when": "Usually early June"}, {"name": "Graph Signal Processing Workshop", "short": "GSP 2027", "start": null, "end": null, "place": "", "region": "Europe", "theme": "data", "url": "https://gspworkshop.org/", "why": "Graph signal processing", "deadlines": [], "note": "", "src": "", "when": "Usually June"}, {"name": "Oslo Innovation Week", "short": "", "start": null, "end": null, "place": "Oslo, Norway", "region": "Nordic", "theme": "innov", "url": "https://oiw.no/", "why": "Oslo's innovation and start-up week", "deadlines": [], "note": "", "src": "", "when": "Usually October"}, {"name": "EIC Summit", "short": "", "start": null, "end": null, "place": "Brussels, Belgium", "region": "Europe", "theme": "innov", "url": "https://eic.ec.europa.eu/events_en", "why": "The European Innovation Council's meeting for funded projects and companies", "deadlines": [], "note": "", "src": "", "when": "Usually June"}, {"name": "Neurotech Leaders Forum", "short": "", "start": null, "end": null, "place": "San Francisco, USA", "region": "NA", "theme": "innov", "url": "https://neurotechreports.com/leadersforum/", "why": "US neurotech companies and investors", "deadlines": [], "note": "", "src": "", "when": "Usually November"}, {"name": "DNB Nordic Healthcare Conference", "short": "", "start": null, "end": null, "place": "Oslo, Norway", "region": "Nordic", "theme": "innov", "url": "https://www.dnb.no/en/business/events/healthcare-conference", "why": "Nordic health-care companies and investors", "deadlines": [], "note": "", "src": "", "when": "Usually November"}];
+const AHEAD = [["INS World Congress", "21–25 May 2028", "Dublin, Ireland", "https://www.neuromodulation.com/"], ["FENS Forum 2028", "8–12 Jul 2028", "Glasgow, UK", "https://www.fens.org/"], ["ECCOMAS Congress 2028", "25–30 Jul 2028", "Milan, Italy", "https://eccomas.org/"], ["SIAM Conference on Uncertainty Quantification (UQ28)", "7–10 Aug 2028", "Minneapolis, USA", "https://www.siam.org/"], ["VPH Conference", "2028", "", "https://www.vph-institute.org/"], ["SIAM Conference on the Life Sciences", "2028", "", "https://www.siam.org/"], ["Gordon Research Conference: Barriers of the CNS", "2028", "", "https://www.grc.org/"]];
+const THEMES = { model: "Modelling and computing", neuro: "Neuroscience and neurotechnology", data: "Data, AI and imaging", innov: "Innovation and industry" };
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+function ymd(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+const TODAY = ymd(new Date());
+function parts(iso) { const [y, m, d] = iso.split("-").map(Number); return { y, m, d }; }
+function day(iso, withYear) { const p = parts(iso); return p.d + " " + MONTHS[p.m - 1] + (withYear ? " " + p.y : ""); }
+function range(s, e) {
+  const a = parts(s), b = parts(e);
+  if (s === e) return day(s);
+  if (a.y !== b.y) return day(s, true) + " – " + day(e, true);
+  if (a.m === b.m) return a.d + "–" + b.d + " " + MONTHS[a.m - 1];
+  return day(s) + " – " + day(e);
+}
+function daysBetween(a, b) { return Math.round((Date.parse(b) - Date.parse(a)) / 86400000); }
+function slug(e) { return "ev-" + (e.short || e.name).toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+function el(tag, attrs, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) { if (v != null) n.setAttribute(k, v); }
+  for (const k of kids.flat()) { if (k != null && k !== "") n.append(k instanceof Node ? k : document.createTextNode(k)); }
+  return n;
+}
+function link(url, text) { return el("a", { href: url, target: "_blank", rel: "noopener" }, text); }
+
+/* Next deadlines */
+const upcoming = [];
+for (const e of DATA) for (const [d, what] of e.deadlines) if (d >= TODAY) upcoming.push({ d, what, e });
+upcoming.sort((x, y) => x.d.localeCompare(y.d) || x.e.name.localeCompare(y.e.name));
+const dl = document.getElementById("dl-list");
+for (const u of upcoming.slice(0, 12)) {
+  const n = daysBetween(TODAY, u.d);
+  const left = n === 0 ? "today" : n === 1 ? "tomorrow" : "in " + n + " days";
+  dl.append(el("li", {},
+    el("span", { class: "dl-date" }, day(u.d)),
+    el("span", { class: "dl-left" + (n <= 7 ? " soon" : "") }, left),
+    el("span", { class: "dl-what" }, el("a", { href: "#" + slug(u.e) }, u.e.short || u.e.name), el("span", {}, " · " + u.what))));
+}
+if (!upcoming.length) dl.append(el("li", {}, el("span", { class: "dl-what" }, "No upcoming deadlines on this list.")));
+
+/* Calendar */
+const dated = DATA.filter(e => e.start).sort((a, b) => a.start.localeCompare(b.start) || a.end.localeCompare(b.end));
+let theme = "all", nordic = false;
+function eventRow(e) {
+  const dls = el("div", { class: "dls" });
+  for (const [d, what] of e.deadlines) {
+    const closed = d < TODAY;
+    dls.append(el("span", { class: "dl" + (closed ? " closed" : "") }, el("b", {}, what), " " + day(d, parts(d).y !== parts(e.start).y)));
+  }
+  const line = el("div", { class: "ev-line" },
+    e.place ? el("span", { class: "place r-" + e.region }, e.place) : null,
+    el("span", { class: "theme" }, el("i", { class: "sw th-" + e.theme }), THEMES[e.theme]),
+    e.src === "secondary" ? el("span", { class: "flag" }, "from a secondary source") : null);
+  return el("article", { class: "ev", id: slug(e), "data-theme": e.theme, "data-region": e.region },
+    el("div", { class: "ev-date" }, range(e.start, e.end)),
+    el("div", { class: "ev-main" },
+      el("div", {}, el("span", { class: "ev-name" }, link(e.url, e.name)), e.short ? el("span", { class: "ev-short" }, e.short) : null),
+      line,
+      el("p", { class: "why" }, e.why),
+      e.deadlines.length ? dls : null,
+      e.note ? el("p", { class: "note" }, e.note) : null));
+}
+const months = document.getElementById("months");
+const groups = new Map();
+for (const e of dated) { const k = e.start.slice(0, 7); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(e); }
+for (const [k, list] of groups) {
+  const p = parts(k + "-01");
+  const box = el("div", { class: "month", "data-month": k }, el("h3", {}, MONTHS_LONG[p.m - 1] + " " + p.y), list.map(eventRow));
+  months.append(box);
+}
+const none = el("p", { class: "empty", hidden: "" }, "No events match this filter.");
+months.append(none);
+function apply() {
+  let shown = 0;
+  for (const box of months.querySelectorAll(".month")) {
+    let any = false;
+    for (const a of box.querySelectorAll(".ev")) {
+      const ok = (theme === "all" || a.dataset.theme === theme) && (!nordic || a.dataset.region === "Nordic");
+      a.hidden = !ok; if (ok) { any = true; shown++; }
+    }
+    box.hidden = !any;
+  }
+  none.hidden = shown > 0;
+  document.getElementById("count").textContent = shown + (shown === 1 ? " event" : " events");
+}
+for (const b of document.querySelectorAll(".filters button[data-theme]")) {
+  b.addEventListener("click", () => {
+    theme = b.dataset.theme;
+    for (const x of document.querySelectorAll(".filters button[data-theme]")) x.setAttribute("aria-pressed", String(x === b));
+    apply();
+  });
+}
+const nb = document.getElementById("f-nordic");
+nb.addEventListener("click", () => { nordic = !nordic; nb.setAttribute("aria-pressed", String(nordic)); apply(); });
+apply();
+
+/* Dates not yet announced, and 2028 */
+const tba = document.getElementById("tba");
+for (const e of DATA.filter(e => !e.start)) {
+  tba.append(el("div", { class: "row" },
+    el("span", { class: "w" }, e.when),
+    el("span", {}, link(e.url, e.name), e.place ? el("span", { class: "place r-" + e.region }, " · " + e.place) : null, el("span", { class: "meta" }, " · " + e.why))));
+}
+const ahead = document.getElementById("ahead");
+for (const [name, when, place, url] of AHEAD) {
+  ahead.append(el("div", { class: "row" }, el("span", { class: "w" }, when), el("span", {}, link(url, name), place ? el("span", { class: "meta" }, " · " + place) : null)));
+}
+</script>
+</body>
+</html>

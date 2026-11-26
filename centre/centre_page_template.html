@@ -124,8 +124,8 @@ table.figures { border-collapse: collapse; width: 100%; min-width: 520px; }
 .people .aff { font-size: 0.84rem; color: var(--ink-2); }
 .people .role { font-size: 0.8rem; color: var(--muted); }
 
-.links { display: flex; flex-wrap: wrap; gap: 12px; }
-.links a { display: grid; gap: 2px; padding: 12px 16px; text-decoration: none; color: var(--ink); min-width: 0; flex: 1 1 260px; }
+.links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 12px; }
+.links a { display: grid; gap: 2px; align-content: start; padding: 12px 16px; text-decoration: none; color: var(--ink); min-width: 0; }
 .links a span { font-size: 0.84rem; color: var(--ink-2); }
 .links a:hover { border-color: var(--ink-2); }
 
@@ -177,6 +177,7 @@ html { border-top: 4px solid var(--accent); }
       <a class="card" href="collaborators.html">Who we publish with<span>Collaborating institutions nationally and internationally</span></a>
       <a class="card" href="projects.html">Projects we lead<span>Research projects led by the centre's investigators, with their funders and collaborators</span></a>
       <a class="card" href="innovation-map.html">Routes to innovation<span>Companies, patents and software from Simula, and routes to industry</span></a>
+      <a class="card" href="conferences.html">Conferences 2027<span>Upcoming conferences and deadlines in the centre's fields</span></a>
     </div>
   </section>
 

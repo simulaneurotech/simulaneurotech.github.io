@@ -14,6 +14,7 @@ the code in this repository and published at
 | [Who we publish with](https://simulaneurotech.github.io/collaborators.html) | The institutions of the investigators' co-authors: a map, kinds of institution, clinical collaborators, and departments by research area |
 | [Projects we lead](https://simulaneurotech.github.io/projects.html) | Projects since 2016 led by an investigator, or where an investigator leads Simula's part, on a timeline by funder |
 | [Who publishes with whom](https://simulaneurotech.github.io/coauthorship.html) | How the investigators publish together, and the co-authors who link them |
+| [Conferences 2027](https://simulaneurotech.github.io/conferences.html) | Upcoming conferences, workshops and partnering meetings in the centre's fields, with their deadlines |
 
 Spotted an error? Please [open an issue](https://github.com/simulaneurotech/simulaneurotech.github.io/issues).
 
@@ -31,6 +32,7 @@ pages, checked by hand. Each folder's README describes its part in detail.
 | [`nva/`](nva/) | The investigators' publications, and how they publish together |
 | [`partners/`](partners/) | Co-authors' institutions and research areas, and the projects |
 | [`centre/`](centre/) | The overview page |
+| [`conferences/`](conferences/) | The conference page |
 | [`site/`](site/) | The published pages, with their fonts, scripts and logos |
 | [`tests/`](tests/) | A test that rebuilding reproduces the pages |
 
